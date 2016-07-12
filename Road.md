@@ -1,0 +1,1 @@
+La strada è suddivisa in 2 3d differenti, uno per la collisione fisica mentre l'altro per la visualizzazione grafica.
