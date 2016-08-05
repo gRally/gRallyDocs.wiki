@@ -30,3 +30,26 @@ Per i colori dei vertici:
  Questo valore viene usato per modificare all'avvio il 3d della speciale e per darlo poi in pasto alla fisica.
  * **G**: pulizia o gommatura della strada in quel punto: questo è un valore indicativo di quanto quel vertice subisce una pulizia/gommato col passaggio delle vetture: 1.0 indica un vertice in traiettoria, dove viene pulito/gommato maggiormente mentre 0.0 indica un vertice che non viene infulenzato dalla pulizia/gommatura della strada.
  Questo valore, a differenza del precedente è un moltiplicatore, che poi, durante la guida, in base al materiale fisico _(un materiale sterrato subisce una variazione di grip più sensibile rispetto ad un materiale asfalto)_.
+
+### Superfici e pneumatici.
+
+Pensavo a questo: dal lato superficie di avere un grip per ogni tipologia di gomma: grip asfalto, grip terra, ecc... e nello stesso modo avere un valore 0.0 ~ 1.0 per ogni pneumatico relativo alla superficie:
+
+•      | gomma T | gomma G | gomma S
+-------|---------|---------|---------
+tarmac | 1.0     | 0.6     | 0.1
+gravel | 0.7     | 1.0     | 0.3
+mud    | 0.5     | 0.9     | 0.5
+snow   | 0.1     | 0.3     | 1.0
+ice    | 0.1     | 0.2     | 0.9
+
+così sembrerebbe funzionare se non ragioniamo con il wet, perchè mentre la superficie è quella, il bagnato no, nel senso che potrebbe essere tarmac con poco bagnato o bagnatissimo, perciò mi pare ovvio avere un valore 0.0 ~ 1.0 di wet per ogni superficie, ma per le gomme? avere 2 valori che corrispondono a 0.0 ~ 1.0?
+
+cioè:
+
+•                     | gomma TD | gomma TW | gomma GD | gomma GW
+----------------------|----------|----------|----------|
+tarmac *(wet 0.0~1.0)*| 1.0~0.6  | 1.0~1.0  | 0.6~0.7  | 0.7~0.6 
+gravel *(wet 0.0~1.0)*| 0.7~0.5  | 0.8~0.5  | 1.0~0.7  | 1.0~1.0
+
+dove in base al valore di wet, interpolo i due valori, nota, la gomma wet ha grip uguale ma avrà altre caratteristiche che la faranno scaldare troppo e usurare (se è bagnato è più freddo...)
