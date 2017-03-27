@@ -47,9 +47,9 @@ così sembrerebbe funzionare se non ragioniamo con il wet, perchè mentre la sup
 
 cioè:
 
-•                     | gomma TD | gomma TW | gomma GD | gomma GW
-----------------------|----------|----------|----------|
-tarmac *(wet 0.0~1.0)*| 1.0~0.6  | 1.0~1.0  | 0.6~0.7  | 0.7~0.6 
-gravel *(wet 0.0~1.0)*| 0.7~0.5  | 0.8~0.5  | 1.0~0.7  | 1.0~1.0
+•                        | gomma TD    | gomma TW    | gomma GD    | gomma GW
+-------------------------|-------------|-------------|-------------|------------
+tarmac *(wet 0.0 -> 1.0)*| 1.0 -> 0.6  | 1.0 -> 1.0  | 0.6 -> 0.7  | 0.7 -> 0.6 
+gravel *(wet 0.0 -> 1.0)*| 0.7 -> 0.5  | 0.8 -> 0.5  | 1.0 -> 0.7  | 1.0 -> 1.0
 
 dove in base al valore di wet, interpolo i due valori, nota, la gomma wet ha grip uguale ma avrà altre caratteristiche che la faranno scaldare troppo e usurare (se è bagnato è più freddo...)
